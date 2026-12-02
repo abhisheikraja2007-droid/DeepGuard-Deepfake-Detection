@@ -1,0 +1,57 @@
+{
+  "python_version": "3.11.9",
+  "python_executable": "C:\\Users\\Admin\\AppData\\Local\\hermes\\hermes-agent\\venv\\Scripts\\python.exe",
+  "pytorch_version": "2.11.0+cu128",
+  "torchvision_version": "0.26.0+cu128",
+  "cuda_runtime": "12.8",
+  "cudnn_version": 91900,
+  "gpu_name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "compute_capability": "12.0",
+  "arch_list": [
+    "sm_75",
+    "sm_80",
+    "sm_86",
+    "sm_90",
+    "sm_100",
+    "sm_120"
+  ],
+  "packages": {
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "timm": "1.0.31",
+    "peft": "0.22.0",
+    "mediapipe": "1.2.0",
+    "scipy": "1.17.1",
+    "albumentations": "2.0.8",
+    "onnxruntime": "1.20.2",
+    "cv2": "5.1.0",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "sklearn": "1.9.1",
+    "PIL": "12.2.0",
+    "transformers": "5.17.0"
+  },
+  "mediapipe": {
+    "version": "1.2.0",
+    "legacy_face_mesh_available": false,
+    "tasks_face_landmarker_available": true,
+    "status": "PASS"
+  },
+  "onnxruntime_gpu": {
+    "version": "1.20.2",
+    "available_providers": [
+      "TensorrtExecutionProvider",
+      "CUDAExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "cuda_provider_listed": true,
+    "cuda_execution_verified": true,
+    "error": null,
+    "status": "PASS"
+  },
+  "legacy_imports": {
+    "status": "PASS",
+    "fast_cnn": true,
+    "xception": true
+  }
+}

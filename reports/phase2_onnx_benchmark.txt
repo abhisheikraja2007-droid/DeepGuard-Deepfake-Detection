@@ -1,0 +1,11 @@
+ONNX Runtime Version: 1.20.2
+Active Providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+ONNX File: models\weights\dinov2_sbi_fp16.onnx (167.99 MB)
+LoRA Merge Max Diff: 0.000002
+PyTorch vs ONNX Max Diff: 0.002197
+PyTorch vs ONNX Mean Diff: 0.002197
+Mean Latency: 6.021 ms
+Median Latency: 5.720 ms
+P95 Latency: 8.340 ms
+Min Latency: 5.374 ms
+Max Latency: 10.190 ms

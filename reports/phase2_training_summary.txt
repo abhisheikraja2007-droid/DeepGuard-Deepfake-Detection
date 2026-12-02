@@ -1,0 +1,3 @@
+Best Epoch: 11
+Best Validation AUC: 0.99662
+Total Training Duration: 2562.22 s

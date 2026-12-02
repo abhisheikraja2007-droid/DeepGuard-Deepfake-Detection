@@ -18,9 +18,9 @@ import sys
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from models.face_detector import FaceDetector
-from models.fast_cnn import FastCNN, create_fast_model
+from models.legacy.fast_cnn import FastCNN, create_fast_model
 from models.efficient_net import EfficientNetDetector, create_efficient_model
-from models.xception import XceptionDetector, create_xception_model
+from models.legacy.xception import XceptionDetector, create_xception_model
 from models.audio_analyzer import AudioAnalyzer
 from models.fusion import FusionEngine, FrameResult, AudioResult, FusionResult, DetectionMode
 from preprocessing.video_processor import VideoProcessor, WebcamProcessor

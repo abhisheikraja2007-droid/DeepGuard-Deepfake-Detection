@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "DeepGuard — Real-Time AI & Deepfake Detector",
+  "version": "2.0.0",
+  "description": "Two-stage hybrid AI media detection using DINOv2-LoRA visual analysis and POS rPPG physiological verification.",
+  "permissions": [
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "*://*.instagram.com/*",
+    "*://*.cdninstagram.com/*",
+    "*://*.fbcdn.net/*",
+    "http://localhost:8000/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "instagram_cdn_cors_bypass",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.instagram.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

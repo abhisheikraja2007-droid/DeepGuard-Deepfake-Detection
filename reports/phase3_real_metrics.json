@@ -1,0 +1,42 @@
+{
+  "video_path": "datasets\\raw_real_videos\\000.mp4",
+  "source_fps": 25.0,
+  "effective_sampling_fps": 12.5,
+  "dimensions": [
+    640,
+    480
+  ],
+  "decoded_frames": 119,
+  "sampled_frames": 60,
+  "valid_faces": 60,
+  "face_detection_rate": 1.0,
+  "valid_rois": 60,
+  "valid_windows": 31,
+  "VISUAL_MODEL_RESULT": {
+    "predictions": 16,
+    "mean_ai_prob": 0.0594
+  },
+  "RPPG_SIGNAL_QUALITY": {
+    "ready": true,
+    "frames": 45,
+    "coherence": 0.0966,
+    "correlations": {
+      "forehead_left": -0.5275,
+      "forehead_right": -0.1668,
+      "left_right": 0.2897
+    },
+    "snr": 0.3136,
+    "pulse_score": 0.1942,
+    "estimated_bpm": 143.55,
+    "rppg_ai_prob": 0.8058,
+    "quality": "valid"
+  },
+  "EXPERIMENTAL_FUSION_RESULT": {
+    "weights": {
+      "visual": 0.45,
+      "rppg": 0.55
+    },
+    "fused_ai_score": 0.4699
+  },
+  "mean_frame_processing_ms": 16.66
+}
