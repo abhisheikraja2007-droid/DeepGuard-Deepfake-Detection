@@ -1,149 +1,65 @@
-# 🛡️ DeepGuard - Real-Time Deepfake Detection Platform
+# 🛡️ DeepGuard v2.0 — Real-Time Two-Stage Hybrid Deepfake & AI Media Detector
 
-> AI-powered deepfake detection with video + audio analysis, explainable AI, and 100% offline functionality.
+DeepGuard v2.0 is a two-stage hybrid deepfake and AI-generated media detection system combining **DINOv2 ViT-B/14 + LoRA** spatial visual forensics (Stage 1), **MediaPipe FaceLandmarker + POS rPPG** physiological signal analysis (Stage 2), and an **asymmetric risk-aware experimental fusion** rule, served via a **FastAPI** backend, **React** dashboard, **CLI**, and **Manifest V3** browser extension.
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Python](https://img.shields.io/badge/python-3.9+-green.svg)
-![React](https://img.shields.io/badge/react-18.2-blue.svg)
+## 1. Two-Stage Hybrid Architecture
 
-## ✨ Features
+| Stage | Model / Signal | Role |
+|---|---|---|
+| Stage 1 | DINOv2 ViT-B/14 + merged LoRA (`dinov2_sbi_fp16.onnx`) | Spatial visual forensics (`224×224` RGB, FP16) |
+| Stage 2 | MediaPipe FaceLandmarker (478 pts) + POS rPPG | Temporal physiological analysis (45-frame rolling window @ 15 FPS) |
+| Fusion | Asymmetric risk-aware experimental rule | Combines visual and physiological evidence |
 
-- **Multi-Modal Analysis**: Video + Audio fusion detection
-- **3 Detection Modes**: Fast (60+ FPS), Balanced (15-30 FPS), Accuracy (5-10 FPS)
-- **Explainable AI**: GRAD-CAM heatmaps and human-readable explanations
-- **Anti-Spoofing**: Replay attack, blink irregularity, texture analysis
-- **Offline-First**: Zero cloud uploads, 100% local inference
-- **Beautiful UI**: Dark mode, glassmorphism, Hindi + English
-- **Real-Time**: Webcam live detection with WebSocket streaming
+## 2. SBI Training Methodology & Benchmarks
 
-## 🚀 Quick Start
+Trained on **Self-Blended Images (SBI)** generated dynamically from **1,000** real FaceForensics++ C23 videos (`15,173` aligned `384×384` face crops; `12,905` train / `2,268` val; `0` subject overlap).
 
-### Prerequisites
+Measured on **NVIDIA RTX 5050 Laptop GPU** (Blackwell `sm_120`, Windows 11, PyTorch `2.11.0+cu128`, ONNX Runtime `1.20.2`):
+- **Validation ROC-AUC:** `0.99662` (Epoch 11) | **Accuracy:** `0.98721` | **F1:** `0.98726`
+- **Peak BF16 Training VRAM:** `2.7877 GB`
+- **Static FP16 ONNX Size:** `167.99 MB`
+- **ONNX Runtime CUDA Latency:** `6.021 ms` mean, `8.340 ms` P95
 
-- Python 3.9+
-- Node.js 18+
-- 8GB RAM minimum
+> **Note:** SBI validation AUC measures generalization on synthetic self-blended faces and does not guarantee equivalent accuracy on all unseen real-world generators.
 
-### Installation
+## 3. Quick Start
 
-```bash
-# Clone repository
-cd "d:\projects\Deepfake detection"
+```powershell
+# Start FastAPI Two-Stage Hybrid Server
+python -m scripts.server
 
-# Install Python dependencies
-pip install -r requirements.txt
+# Health Check
+curl.exe http://localhost:8000/health
 
-# Install UI dependencies
-cd ui
-npm install
-cd ..
+# CLI Analysis (Image or Video)
+python -m scripts.cli --help
+python -m scripts.cli Ai.mp4
+
+# Local rPPG Diagnostics
+python -m inference.test_rppg
+
+# WebSocket Stream Simulator
+python -m scripts.test_ws_stream --video Ai.mp4
 ```
 
-### Running
+## 4. Browser Extension Setup (Brave / Chrome)
 
-```bash
-# Terminal 1: Start backend
-python scripts/server.py
+1. Start `python -m scripts.server`.
+2. Open `brave://extensions` or `chrome://extensions` and enable **Developer mode**.
+3. Click **Load unpacked** and select `extension/`.
+4. Refresh Instagram. The extension streams resized frames (`max 480px`, JPEG `0.92`, ~15 FPS) to `ws://localhost:8000/ws/stream` using the `[36B UUID][1B is_video][JPEG]` binary protocol.
 
-# Terminal 2: Start frontend
-cd ui
-npm run dev
-```
+## 5. API & WebSocket Reference
 
-Open http://localhost:5173 in your browser.
+- `GET /health` — Server, ONNX provider, and asset status.
+- `WS /ws/stream` — Real-time binary frame streaming.
+- `POST /api/upload` — Upload video for analysis.
+- `POST /api/analyze/{job_id}` — Start background two-stage analysis.
+- `GET /api/status/{job_id}` — Poll job status.
+- `GET /api/results/{job_id}` — Retrieve verdict, Stage 1/2 metrics, and fusion rule.
 
-## 📁 Project Structure
+## 6. Limitations & Responsible Use
 
-```
-├── models/              # Neural network architectures
-│   ├── face_detector.py    # MTCNN face detection
-│   ├── fast_cnn.py         # Fast mode (~2M params)
-│   ├── efficient_net.py    # Balanced mode (~5M params)
-│   ├── xception.py         # Accuracy mode (~22M params)
-│   ├── audio_analyzer.py   # Audio deepfake detection
-│   └── fusion.py           # Multi-modal fusion
-├── preprocessing/       # Data preprocessing
-│   ├── augmentations.py    # Training augmentations
-│   └── video_processor.py  # Video/webcam processing
-├── inference/           # Detection pipeline
-│   ├── engine.py           # Main inference engine
-│   ├── explainability.py   # GRAD-CAM heatmaps
-│   ├── timeline.py         # Temporal analysis
-│   └── anti_spoof.py       # Anti-spoofing detection
-├── scripts/             # CLI and server
-│   ├── server.py           # FastAPI backend
-│   └── cli.py              # Command-line tools
-├── ui/                  # React + Tailwind frontend
-│   └── src/
-│       ├── components/     # UI components
-│       └── i18n/           # Translations
-└── training/            # Model training
-```
-
-## 🎮 CLI Usage
-
-```bash
-# Analyze a video
-python scripts/cli.py analyze path/to/video.mp4 --mode balanced
-
-# Run benchmarks
-python scripts/cli.py benchmark --mode all
-
-# Export to ONNX
-python scripts/cli.py export-onnx --model all --verify
-```
-
-## 🔬 Detection Modes
-
-| Mode | FPS (CPU) | Parameters | Use Case |
-|------|-----------|------------|----------|
-| Fast | 60+ | ~2M | Real-time webcam |
-| Balanced | 15-30 | ~5M | General analysis |
-| Accuracy | 5-10 | ~22M | Forensic analysis |
-
-## 🧠 Supported Detections
-
-- **Face Manipulations**: Face swaps, morphing, lip-sync
-- **Audio Fakes**: Synthetic speech, cloned voices
-- **Anti-Spoofing**: Replay attacks, printed photos, screens
-- **Artifacts**: Blending boundaries, texture anomalies
-- **Temporal**: Frame jitter, frozen frames, inconsistencies
-
-## 🌐 API Endpoints
-
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/api/upload` | POST | Upload video file |
-| `/api/analyze/{id}` | POST | Start analysis |
-| `/api/status/{id}` | GET | Check job status |
-| `/api/results/{id}` | GET | Get results |
-| `/ws/stream` | WebSocket | Real-time webcam |
-
-## 🔐 Privacy & Ethics
-
-- ✅ **100% Local**: No cloud uploads ever
-- ✅ **Auto-Delete**: Temp files removed after analysis
-- ✅ **Open Source**: Fully auditable code
-- ✅ **Educational**: For safety and research purposes
-
-## 📊 Datasets (Free)
-
-- [FaceForensics++](https://github.com/ondyari/FaceForensics) (Academic)
-- [DFDC Preview](https://ai.facebook.com/datasets/dfdc/)
-- DeeperForensics
-- Celeb-DF
-
-## 🛠️ Technology Stack
-
-- **Backend**: Python, PyTorch, FastAPI, ONNX Runtime
-- **Frontend**: React 18, Tailwind CSS, Vite
-- **Models**: Custom CNN, EfficientNet, Xception, ViT
-- **Audio**: Librosa, Mel-spectrograms
-
-## 📝 License
-
-MIT License - see [LICENSE](LICENSE) for details.
-
----
-
-**Built for hackathons and real-world impact** 🏆
+- rPPG coherence is sensitive to lighting, motion, video compression, frame rate, and skin visibility.
+- Protected/MSE streams may trigger `SecurityError` and display `Media Access Restricted`.
+- Probabilistic scores are experimental and should not be treated as definitive forensic or legal proof.
