@@ -146,6 +146,3 @@ Deepfake detection/
 ## ⚠️ Known Limitations & Privacy
 - **100% Local & Private:** All video frames, facial landmarks, and neural network inferences execute strictly on your local GPU (`localhost:8000`).
 - **rPPG Boundary Conditions:** Physiological pulse verification requires an unobstructed view of facial skin for 2.0–3.0 seconds (30–45 frames at 15 FPS).
-
-## 📝 License
-Released under the MIT License.
