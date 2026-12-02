@@ -95,6 +95,14 @@ DeepGuard splits inference into two complementary stages over a persistent low-l
 
 ## 🚀 How to Use
 
+### 0. Clone & Pull Pretrained Inference Weights (New Machine)
+```powershell
+git lfs install
+git clone https://github.com/abhisheikraja2007-droid/DeepGuard-Deepfake-Detection.git
+cd DeepGuard-Deepfake-Detection
+git lfs pull
+```
+
 ### 1. Start the Local Inference Server
 ```powershell
 python -m scripts.server
